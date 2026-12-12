@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1334" viewBox="0 0 750 1334">
+  <!--
+    Demo photograph for Mieter Buddy / Digitale Miet-Akte.
+    AI-generated exemplary image: drawn as code by an AI assistant (Claude).
+    It shows no real home and no real case. A generic water stain where a
+    ceiling meets a wall. The label at the foot marks it as such.
+    Rendered to JPEG by scripts/generate-demo-photo.mjs.
+  -->
+  <defs>
+    <linearGradient id="ceiling" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9d6cf"/>
+      <stop offset="1" stop-color="#e8e5de"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ece9e2"/>
+      <stop offset="0.6" stop-color="#e2ded6"/>
+      <stop offset="1" stop-color="#cfcbc2"/>
+    </linearGradient>
+    <radialGradient id="stain" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#b89a6e" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#a98a5c" stop-opacity="0.45"/>
+      <stop offset="0.85" stop-color="#8f6f45" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#7a5c36" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dark" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#6e5634" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#6e5634" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="drip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9c7c50" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9c7c50" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ragged" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ragged-fine" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="ragged-ring" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.45  0 0 0 0.09 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+
+  <!-- ceiling and wall, meeting at a slanted edge -->
+  <rect width="750" height="1334" fill="url(#wall)"/>
+  <polygon points="0,0 750,0 750,330 0,410" fill="url(#ceiling)"/>
+  <polygon points="0,410 750,330 750,342 0,424" fill="#c9c4ba" filter="url(#soft)"/>
+  <line x1="0" y1="410" x2="750" y2="330" stroke="#bdb8ad" stroke-width="2"/>
+
+  <!-- the stain: a soft body, tide-mark rings, a darker core, a run down the wall -->
+  <g filter="url(#ragged)">
+    <ellipse cx="420" cy="380" rx="250" ry="230" fill="url(#stain)"/>
+  </g>
+  <g filter="url(#ragged-fine)" fill="none" stroke="#7d5e37">
+    <ellipse cx="425" cy="385" rx="235" ry="215" stroke-width="5" stroke-opacity="0.55"/>
+  </g>
+  <g filter="url(#ragged-ring)" fill="none" stroke="#7d5e37">
+    <path d="M300 330 C 320 230, 520 210, 560 300 C 600 390, 560 470, 470 500" stroke-width="4" stroke-opacity="0.4"/>
+    <path d="M360 300 C 400 250, 500 270, 505 340 C 510 400, 450 420, 410 405" stroke-width="3" stroke-opacity="0.3"/>
+  </g>
+  <g filter="url(#ragged)">
+    <ellipse cx="430" cy="345" rx="95" ry="80" fill="url(#dark)"/>
+  </g>
+  <g filter="url(#ragged-fine)">
+    <path d="M470 560 C 478 660, 466 760, 474 880 L 490 880 C 486 760, 496 650, 492 560 Z" fill="url(#drip)"/>
+    <path d="M360 575 C 364 640, 356 700, 362 760 L 372 760 C 370 700, 378 640, 374 575 Z" fill="url(#drip)" opacity="0.7"/>
+  </g>
+
+  <!-- flaking paint along the edge of the stain -->
+  <g fill="#f3f1ec" stroke="#a89a82" stroke-width="1.5" filter="url(#ragged-fine)">
+    <path d="M300 300 l26 -8 l10 18 l-22 10 Z"/>
+    <path d="M560 420 l20 4 l-4 22 l-20 -6 Z"/>
+    <path d="M520 250 l18 -4 l6 16 l-16 6 Z"/>
+  </g>
+
+  <!-- a coin-sized scale object, as the playbook asks for -->
+  <circle cx="610" cy="640" r="26" fill="#c8a24a" stroke="#8c6d22" stroke-width="3"/>
+  <circle cx="610" cy="640" r="18" fill="none" stroke="#a5852f" stroke-width="2"/>
+
+  <!-- photographic grain -->
+  <rect width="750" height="1334" fill="#000" filter="url(#grain)"/>
+
+  <!-- the marking: AI-generated, exemplary, not a real case -->
+  <rect x="0" y="1124" width="750" height="210" fill="#1b1a22" fill-opacity="0.88"/>
+  <text x="375" y="1196" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#ffffff" letter-spacing="1">KI-GENERIERTES BEISPIELBILD</text>
+  <text x="375" y="1250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#e6e3ef">Symbolbild Wasserschaden – kein echter Fall</text>
+  <text x="375" y="1296" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#b9b5c8">AI-generated exemplary image</text>
+</svg>

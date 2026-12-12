@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark is the only theme, so the components' dark: styles always apply. */
+@custom-variant dark (&);
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-mono: ui-monospace, monospace;
+  --font-heading: var(--font-space-grotesk), var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-status-elapsed: var(--status-elapsed);
+  --color-status-elapsed-foreground: var(--status-elapsed-foreground);
+  --color-status-open: var(--status-open);
+  --color-status-done: var(--status-done);
+  --color-status-gap: var(--status-gap);
+  --color-status-missed: var(--status-missed);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Aurora Glass, the one dark theme (visual-design/spec.md,
+ * aurora-glass-redesign): a near-black base, violet and cyan light behind
+ * frosted surfaces. The contrast test in
+ * src/app/__tests__/theme-contrast.test.ts reads the values below, including
+ * every glass surface composited over --aurora-peak. There is no light
+ * variant and no .dark switch: dark is the only theme.
+ */
+:root {
+  color-scheme: dark;
+  --background: #07060f;
+  --foreground: #f5f3ff;
+  --card: #141127;
+  --card-foreground: #f5f3ff;
+  --popover: #141127;
+  --popover-foreground: #f5f3ff;
+  --primary: #6d5cf6;
+  --primary-foreground: #ffffff;
+  --primary-deep: #4f46e5;
+  --secondary: #231d45;
+  --secondary-foreground: #f5f3ff;
+  --muted: #100d20;
+  --muted-foreground: #a7a3c7;
+  --accent: #4fd1ff;
+  --accent-foreground: #07060f;
+  --destructive: #ff8a9a;
+  --border: #76719f;
+  --input: #76719f;
+  --ring: #4fd1ff;
+  --chart-1: #8b7bff;
+  --chart-2: #0b7a84;
+  --chart-3: #6d5cf6;
+  --chart-4: #a7a3c7;
+  --chart-5: #231d45;
+  --radius: 1.25rem;
+  --sidebar: #100d20;
+  --sidebar-foreground: #f5f3ff;
+  --sidebar-primary: #6d5cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #231d45;
+  --sidebar-accent-foreground: #f5f3ff;
+  --sidebar-border: #76719f;
+  --sidebar-ring: #4fd1ff;
+
+  /* Obligation states (visual-design/spec.md: never by colour alone). */
+  --status-elapsed: #d42a50;
+  --status-elapsed-foreground: #ffffff;
+  --status-open: #a99bff; /* violet: something to do */
+  --status-done: #4ade80; /* green: done */
+  --status-missed: #ff8a9a; /* a day with nothing recorded, on its own tint */
+  --status-gap: #ffc46b;
+
+  /*
+   * Glass: the card colour at this opacity over whatever lies behind it.
+   * --aurora-peak is the brightest colour the background light reaches;
+   * the background layer draws with it and the contrast test checks
+   * glass over it.
+   */
+  --glass-alpha: 0.72;
+  --aurora-peak: #3b2b85;
+  --aurora-cyan: #0f3a5c;
+  --aurora-magenta: #3a1650;
+
+  /* Gradient text: every stop meets 4.5:1 on the base on its own. */
+  --gradient-from: #d6ccff;
+  --gradient-via: #9d8fff;
+  --gradient-to: #4fd1ff;
+}
+
+/*
+ * Glass: the card colour at --glass-alpha with the background blurred
+ * behind it. Where the browser cannot blur, the surface is opaque --card,
+ * which the plain contrast pairs already cover (visual-design/spec.md,
+ * "Translucent surfaces keep their contrast").
+ */
+@utility glass {
+  background-color: color-mix(in srgb, var(--card) calc(var(--glass-alpha) * 100%), transparent);
+  border: 1px solid color-mix(in srgb, var(--gradient-via) 22%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.07),
+    0 12px 40px -16px rgb(0 0 0 / 0.7);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: var(--card);
+  }
+}
+
+/* A surface nested in glass: opaque, so blur never stacks. */
+@utility glass-solid {
+  background-color: var(--card);
+  border: 1px solid color-mix(in srgb, var(--gradient-via) 14%, transparent);
+}
+
+/* The primary action's light. */
+@utility glow-primary {
+  box-shadow:
+    0 0 0 1px rgb(157 143 255 / 0.35),
+    0 10px 28px -8px rgb(109 92 246 / 0.65),
+    0 0 44px -12px rgb(79 209 255 / 0.4);
+}
+
+/* Elapsed: the only state that glows (visual-design/spec.md, the most prominent). */
+@utility glow-elapsed {
+  box-shadow:
+    0 0 0 1px rgb(255 77 109 / 0.45),
+    0 0 18px -2px rgb(255 77 109 / 0.55);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--gradient-from), var(--gradient-via) 45%, var(--gradient-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-4%, 5%, 0) scale(0.95);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/*
+ * Decorative motion, attached only when the device has not asked for less
+ * (visual-design/spec.md, "Decorative motion is optional"). Under
+ * prefers-reduced-motion: reduce none of these classes does anything, so
+ * the still state is the default. reduced-motion.test.ts holds every
+ * animation to this block.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-aurora {
+    animation: aurora-drift 60s ease-in-out infinite alternate;
+  }
+  .motion-aurora-reverse {
+    animation: aurora-drift 80s ease-in-out infinite alternate-reverse;
+  }
+  .motion-glow-pulse {
+    animation: glow-pulse 2.4s ease-in-out infinite;
+  }
+  .motion-sheet-up {
+    animation: sheet-up 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+}

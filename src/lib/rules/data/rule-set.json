@@ -1,0 +1,22 @@
+{
+  "version": "2027-03-01.4",
+  "rules": [
+    {
+      "kind": "notify_landlord",
+      "trigger": "case_created",
+      "offsetDays": 3,
+      "label": "Den Mangel schriftlich beim Vermieter melden",
+      "basis": "Fiktives Regelwerk",
+      "note": "Die 3 Tage sind eine Vorgabe der App. Einstellbar."
+    },
+    {
+      "kind": "declare_reservation",
+      "trigger": "landlord_notified",
+      "offsetDays": 3,
+      "once": true,
+      "label": "Schriftlich erklären, dass die Miete unter Vorbehalt gezahlt wird – für diese und alle weiteren Zahlungen",
+      "basis": "Fiktives Regelwerk",
+      "note": "Wird einmal erklärt und gilt für diese und alle weiteren Zahlungen – es ist keine monatliche Aufgabe."
+    }
+  ]
+}

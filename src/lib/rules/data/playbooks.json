@@ -1,0 +1,46 @@
+{
+  "version": "2027-03-01.3",
+  "playbooks": {
+    "damp_mould": [
+      {
+        "id": "dm-baseline",
+        "label": "Ausgangszustand festhalten: jede betroffene Stelle fotografieren und notieren, wo sie ist",
+        "hint": "Einmal, jetzt. Für jede Stelle: welcher Raum, welche Wand, in welcher Höhe, wie groß – und ob sie an einer Außenwand, in einer Ecke, hinter Möbeln oder am Fenster liegt. Mit diesem Bild wird alles Spätere verglichen.",
+        "promptAfterDays": 0,
+        "expectedEntryKind": "attachment"
+      },
+      {
+        "id": "dm-vent",
+        "label": "Jetzt lüften – Fenster weit öffnen – und die Dauer eintragen",
+        "hint": "Weit öffnen, nicht kippen. In der kalten Jahreszeit empfiehlt das Umweltbundesamt etwa 5 Minuten je Raum, 2- bis 3-mal täglich; bei warmem Wetter 10 bis 20 Minuten. Schlafzimmer: nach dem Aufstehen und vor dem Schlafengehen. Das Lüften ist das Erste, was ein Vermieter in Frage stellen wird.",
+        "promptAfterDays": 0,
+        "schedule": { "everyDays": 1, "atTimes": ["08:00", "20:00"] },
+        "expectedEntryKind": "ventilation"
+      },
+      {
+        "id": "dm-readings",
+        "label": "Jetzt Thermometer und Hygrometer ablesen und beide Werte eintragen",
+        "hint": "Im betroffenen Raum ablesen, jeden Tag zu denselben Zeiten. Das Umweltbundesamt nennt 40–60 % relative Luftfeuchtigkeit als üblichen Bereich in Innenräumen und warnt vor dauerhaften Werten über 65–70 %; Schimmel wächst dort, wo die Wandoberfläche selbst über längere Zeit bei etwa 70–80 % liegt.",
+        "promptAfterDays": 0,
+        "schedule": { "everyDays": 1, "atTimes": ["08:00", "20:00"] },
+        "expectedEntryKind": "measurement"
+      },
+      {
+        "id": "dm-photo",
+        "label": "Jetzt die betroffene Wand fotografieren – aus mehreren Winkeln, mit etwas bekannter Größe im Bild",
+        "hint": "Eine Münze, ein Lineal oder eine Bankkarte neben der Stelle macht ihre Größe später ablesbar; eine Nahaufnahme allein tut das nicht. Jede Woche dieselben Stellen aufnehmen, damit eine Ausbreitung sichtbar wird, und eine weitere Aufnahme machen, die zeigt, wo im Raum die Stelle liegt.",
+        "promptAfterDays": 0,
+        "schedule": { "everyDays": 7, "atTimes": ["18:00"] },
+        "expectedEntryKind": "attachment"
+      },
+      {
+        "id": "dm-heating",
+        "label": "Notieren, wie warm dieser Raum gehalten wurde",
+        "hint": "Einmal pro Woche genügt. Das Heizen ist die andere Hälfte des Vorwurfs, den Schimmel selbst verursacht zu haben. Die Einstellung oder die gemessene Temperatur eintragen – und angeben, ob der Raum kühler als sonst gehalten wurde, und warum.",
+        "promptAfterDays": 3,
+        "schedule": { "everyDays": 7, "atTimes": ["18:00"] },
+        "expectedEntryKind": "note"
+      }
+    ]
+  }
+}
